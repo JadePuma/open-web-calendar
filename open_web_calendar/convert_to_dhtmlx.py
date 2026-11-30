@@ -179,6 +179,9 @@ class ConvertToDhtmlx(ConversionStrategy):
             )
             with self.lock:
                 for event in events:
+                    if self.is_declined_by_owner(calendar_index, event):
+                        # Hidden in Google Calendar, so hidden here too.
+                        continue
                     json_event = self.convert_ical_event(calendar_index, event)
                     self.components.append(json_event)
 
