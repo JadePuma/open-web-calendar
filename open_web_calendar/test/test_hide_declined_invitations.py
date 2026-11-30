@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-only
 
-"""Invitations the calendar owner declined are hidden.
+"""Invitations the calendar owner declined or never answered are hidden.
 
 Google Calendar keeps declined and deleted invitations in the iCal feed,
 with the owner as an ATTENDEE with PARTSTAT=DECLINED, but hides them in
@@ -58,6 +58,14 @@ def events(client, calendar_content):
 
 def test_invitation_declined_by_owner_is_hidden(events):
     assert "declined-spam-invite@google.com" not in events
+
+
+def test_invitation_not_answered_by_owner_is_hidden(events):
+    assert "unanswered-spam-invite@google.com" not in events
+
+
+def test_invitation_owner_marked_maybe_is_shown(events):
+    assert "tentative-invite@google.com" in events
 
 
 def test_invitation_accepted_by_owner_is_shown(events):
