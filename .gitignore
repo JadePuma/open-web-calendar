@@ -77,7 +77,7 @@ target/
 .ipynb_checkpoints
 
 # pyenv
-.python-version
+# .python-version is committed: Heroku reads it to pick the Python version.
 
 # celery beat schedule file
 celerybeat-schedule
