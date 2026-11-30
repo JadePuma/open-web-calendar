@@ -22,6 +22,7 @@
     }
   },
   "image": "heroku/python",
+  "stack": "heroku-24",
   "keywords": [
     "calendar",
     "web",
