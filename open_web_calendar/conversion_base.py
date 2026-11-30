@@ -58,11 +58,19 @@ def _as_email(address) -> str:
     return email
 
 
-def is_declined_by_owner(event, owners: set[str]) -> bool:
-    """Whether the calendar owner declined this event.
+# Invitations the owner declined or deleted (DECLINED), or never answered
+# (NEEDS-ACTION). Google Calendar hides both: declined ones by default, and
+# unanswered ones from unknown senders when "Add invitations to my calendar"
+# is set to "Only if the sender is known". Both stay in the iCal feed.
+HIDDEN_OWNER_PARTSTATS = {"DECLINED", "NEEDS-ACTION"}
 
-    Such events are invitations, often spam, that the owner turned down
-    or deleted. Google Calendar does not show them, so neither should we.
+
+def is_declined_by_owner(event, owners: set[str]) -> bool:
+    """Whether the calendar owner declined or has not accepted this invitation.
+
+    Such events are invitations, often spam, that the owner turned down,
+    deleted or never answered. Events the owner created, accepted or
+    marked as maybe (TENTATIVE) are kept.
     """
     if not owners:
         return False
@@ -72,7 +80,7 @@ def is_declined_by_owner(event, owners: set[str]) -> bool:
     for attendee in attendees:
         params = getattr(attendee, "params", {}) or {}
         partstat = str(params.get("PARTSTAT", "")).upper()
-        if partstat == "DECLINED" and _as_email(attendee) in owners:
+        if partstat in HIDDEN_OWNER_PARTSTATS and _as_email(attendee) in owners:
             return True
     return False
 

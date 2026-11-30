@@ -42,4 +42,23 @@ UID:own-event@google.com
 SUMMARY:Crochet class
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T170000Z
+DTEND:20261202T180000Z
+UID:unanswered-spam-invite@google.com
+ORGANIZER;CN=Webinar:mailto:webinar@example.net
+ATTENDEE;CN=owner@example.com;CUTYPE=INDIVIDUAL;PARTSTAT=NEEDS-ACTION;R
+ OLE=REQ-PARTICIPANT;X-NUM-GUESTS=0:mailto:owner@example.com
+SUMMARY:Unanswered webinar invitation
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T170000Z
+DTEND:20261204T180000Z
+UID:tentative-invite@google.com
+ORGANIZER;CN=Friend:mailto:friend@example.net
+ATTENDEE;CN=owner@example.com;PARTSTAT=TENTATIVE:mailto:owner@example.com
+SUMMARY:Maybe invitation
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR
